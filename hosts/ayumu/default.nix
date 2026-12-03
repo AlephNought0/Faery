@@ -10,6 +10,7 @@
     ./services.nix
     ./udev.nix
     ./packages.nix
+    ./eac.nix
   ];
 
   faery = {
@@ -40,6 +41,7 @@
       dunst.enable = true;
       omnisearch.enable = true;
       ssh-agent.enable = true;
+      eac.enable = true;
     };
 
     xdg = {

@@ -7,5 +7,6 @@ in {
     dunst.enable = mkEnableOption "dunst service.";
     omnisearch.enable = mkEnableOption "omnisearch service.";
     ssh-agent.enable = mkEnableOption "ssh-agent service.";
+    eac.enable = mkEnableOption "eac service.";
   };
 }

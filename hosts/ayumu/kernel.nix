@@ -13,7 +13,7 @@ in {
       availableKernelModules = ["nvme" "xhci_pci" "usbhid" "usb_storage" "sd_mod"];
     };
     kernelPackages = kernelPackage;
-    kernelModules = ["v4l2loopback"];
+    kernelModules = ["v4l2loopback" "ntsync"];
     kernelParams = ["amdgpu.runpm=0"];
     blacklistedKernelModules = ["hid-thrustmaster" "ipheth"];
     extraModulePackages = lib.customKernelPackages kernelPackage ["hid-tmff2" "v4l2loopback"];

@@ -24,6 +24,16 @@
       openFirewall = true;
     };
 
+    avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+    printing = {
+      enable = true;
+      drivers = [pkgs.brlaser];
+    };
+
     gnome.gnome-keyring.enable = false;
 
     flatpak.enable = true;
@@ -40,7 +50,8 @@
   security = {
     pam.services.login.enableGnomeKeyring = false;
     polkit = {
-      enable = true; # Maybe not the best place to put in.
+      enable = true;
+      enablePkexecWrapper = true;
 
       extraConfig = ''
         polkit.addRule(function(action, subject) {
