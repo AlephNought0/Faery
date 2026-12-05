@@ -1,7 +1,0 @@
-{
-  imports = [
-    ./tui
-    ./graphical
-    ./terminal
-  ];
-}

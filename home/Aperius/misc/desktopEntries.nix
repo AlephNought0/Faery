@@ -1,13 +1,5 @@
 {
   xdg.desktopEntries = {
-    # I want that war thunder fr
-    war-thunder = {
-      name = "War Thunder";
-      exec = "steam-run /home/Aperius/Desktop/stuff/Games/WarThunder/launcher";
-      icon = "/home/Aperius/Desktop/stuff/Games/WarThunder/launcher.ico";
-      categories = ["Application"];
-    };
-
     "Vinegar" = {
       name = "Vinegar";
       genericName = "Sigma Ohio Launcher";

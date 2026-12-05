@@ -14,9 +14,6 @@
       };
     };
 
-    asahi = {
-      enable = true;
-      peripheralFirmwareDirectory = /boot/vendorfw;
-    };
+    asahi.enable = true;
   };
 }

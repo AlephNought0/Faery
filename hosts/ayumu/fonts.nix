@@ -1,22 +1,12 @@
-{pkgs, ...}: {
-  fonts = {
-    enableDefaultPackages = true;
+{
+  # Shared font packages are in modules/types/desktop/fonts.nix.
+  fonts.fontconfig = {
+    antialias = true;
+    subpixel.rgba = "rgb";
 
-    packages = with pkgs; [
-      jetbrains-mono
-      nerd-fonts.jetbrains-mono
-      liberation_ttf
-    ];
-
-    fontconfig = {
+    hinting = {
       enable = true;
-      antialias = true;
-      subpixel.rgba = "rgb";
-
-      hinting = {
-        enable = true;
-        style = "slight";
-      };
+      style = "slight";
     };
   };
 }

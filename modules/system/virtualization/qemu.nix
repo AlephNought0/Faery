@@ -4,10 +4,14 @@
   pkgs,
   ...
 }: let
-  inherit (lib) mkIf;
+  inherit (lib) mkIf mkEnableOption;
 
-  cfg = config.faery.virtualization.qemu;
+  cfg = config.faery.system.virtualization.qemu;
 in {
+  options.faery.system.virtualization.qemu = {
+    enable = mkEnableOption "qemu module.";
+  };
+
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       qemu
@@ -28,6 +32,8 @@ in {
         };
       };
     };
+
+    users.users.${config.faery.user.name}.extraGroups = ["libvirtd"];
 
     networking.firewall.trustedInterfaces = ["virbr0" "br0"];
 

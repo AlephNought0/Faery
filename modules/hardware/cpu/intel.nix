@@ -14,7 +14,5 @@ in {
     };
 
     services.throttled.enable = true;
-    services.upower.enable = true;
-    powerManagement.cpuFreqGovernor = "performance";
   };
 }

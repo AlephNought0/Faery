@@ -13,7 +13,6 @@ in {
       updateMicrocode = true;
     };
 
-    services.upower.enable = true;
-    powerManagement.cpuFreqGovernor = "performance";
+    boot.kernelModules = ["kvm-amd"];
   };
 }

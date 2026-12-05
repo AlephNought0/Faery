@@ -1,4 +1,5 @@
 {
+  config,
   osConfig,
   lib,
   ...
@@ -21,7 +22,7 @@ in {
 
         folders = {
           "Keepass" = {
-            path = "/home/Aperius/Keepass";
+            path = "${config.home.homeDirectory}/Keepass";
             devices = ["17promax" "m2pro" "computah" "m2pro (macos)"];
           };
         };

@@ -1,40 +1,35 @@
 {
   imports = [
-    ./fonts.nix
     ./hardware-config.nix
     ./kernel.nix
-    ./network.nix
-    ./users.nix
     ./bootloader.nix
-    ./misc.nix
     ./services.nix
     ./packages.nix
   ];
 
+  time.timeZone = "Europe/Berlin"; # Doxxed!11!!
+
   faery = {
     hardware.audio.pipewire.enable = true;
 
-    theme.qt = {
-      enable = true;
-      nordic = true;
-      iconTheme = "Tela-black";
-      appTheme = "Nordic-Darker";
-      platformTheme = "qtct";
-      style = "kvantum";
-      colorScheme = "darker";
+    system = {
+      xdg = {
+        enable = true;
+        defaultBrowser = "zen-beta.desktop";
+        defaultEditor = "nvim.desktop";
+        defaultFileManager = "dolphin.desktop";
+        defaultTerminal = "foot";
+      };
+
+      virtualization.qemu.enable = true;
+      kdeWithoutPlasma.enable = true;
     };
+
+    theme.qt.enable = true;
 
     services = {
       syncthing.enable = true;
-      ssh-agent.enable = true;
-    };
-
-    xdg = {
-      enable = true;
-      default_browser = "zen-beta.desktop";
-      default_editor = "nvim.desktop";
-      default_fileManager = "dolphin.desktop";
-      default_terminal = "foot";
+      sshAgent.enable = true;
     };
 
     programs = {
@@ -60,10 +55,7 @@
       quickshell.enable = true;
     };
 
-    overlays.dolphin.no-alternate = true;
-    user.useHomeManager = true;
-    terminal.shell.zsh = true;
-    virtualization.qemu.enable = true;
-    kdeWithoutPlasma.enable = true;
+    overlays.dolphin.noAlternate.enable = true;
+    user.homeManager.enable = true;
   };
 }

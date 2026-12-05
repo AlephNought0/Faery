@@ -1,27 +1,25 @@
 {
   self,
+  inputs,
   config,
   lib,
   ...
 }: let
-  inherit (self) inputs;
   inherit (lib.modules) mkIf mkForce;
 
-  cfg = config.faery.user.useHomeManager;
+  cfg = config.faery.user;
   specialArgs = {inherit inputs self;};
 in {
-  home-manager = mkIf cfg {
+  home-manager = mkIf cfg.homeManager.enable {
     verbose = true;
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = specialArgs;
 
-    users = {
-      Aperius = {
-        imports = [
-          ./Aperius/default.nix
-        ];
-      };
+    users.${cfg.name} = {
+      imports = [
+        ./Aperius/default.nix
+      ];
     };
 
     sharedModules = [

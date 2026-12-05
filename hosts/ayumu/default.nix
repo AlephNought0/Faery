@@ -13,21 +13,34 @@
     ./eac.nix
   ];
 
+  time.timeZone = "Europe/London"; # Doxxed!11!!
+
   faery = {
     hardware = {
       gpu = "amd";
       cpu = "amd";
-      mesa-git = true;
+      mesaGit.enable = true;
 
       audio.pipewire.enable = true;
     };
 
     system = {
       performance = {
-        cpu_sched = true;
-        io_sched = true;
-        kernel = true;
+        cpuScheduler.enable = true;
+        ioScheduler.enable = true;
+        kernelTweaks.enable = true;
       };
+
+      xdg = {
+        enable = true;
+        defaultBrowser = "zen-beta.desktop";
+        defaultEditor = "nvim.desktop";
+        defaultFileManager = "dolphin.desktop";
+        defaultTerminal = "foot";
+      };
+
+      virtualization.qemu.enable = true;
+      kdeWithoutPlasma.enable = true;
     };
 
     theme = {
@@ -37,19 +50,8 @@
 
     services = {
       syncthing.enable = true;
-      clipman.enable = true;
       dunst.enable = true;
-      omnisearch.enable = true;
-      ssh-agent.enable = true;
-      eac.enable = true;
-    };
-
-    xdg = {
-      enable = true;
-      default_browser = "zen-beta.desktop";
-      default_editor = "nvim.desktop";
-      default_fileManager = "dolphin.desktop";
-      default_terminal = "foot";
+      sshAgent.enable = true;
     };
 
     programs = {
@@ -71,10 +73,7 @@
       openrgb.enable = true;
     };
 
-    overlays.dolphin.no-alternate = true;
-    user.useHomeManager = true;
-    terminal.shell.zsh = true;
-    virtualization.qemu.enable = true;
-    kdeWithoutPlasma.enable = true;
+    overlays.dolphin.noAlternate.enable = true;
+    user.homeManager.enable = true;
   };
 }

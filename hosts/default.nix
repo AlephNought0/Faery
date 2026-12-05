@@ -10,6 +10,7 @@
   in {
     # My Macbook M2 Pro laptop with 16 inch display. Used as a device for travelling or work outside my home.
     Cirno = lib.mkMacSystem "Cirno" {
+      type = "desktop";
       stateVersion = "26.05"; # Only change when installing a new system or reinstalling.
       modules = [
         ../home
@@ -19,11 +20,13 @@
         pwLowLatency
         hm
         nur
+        chaotic-nyx
       ];
     };
 
     # My self built computer with Ryzen 7 7700X, RX 6800XT and 32GB of DDR5-5600 RAM. I use it as my main workstation and gaming device.
     Ayumu = lib.mkSystem "Ayumu" {
+      type = "desktop";
       stateVersion = "25.05";
       hostPlatform = "x86_64-linux";
       modules = [

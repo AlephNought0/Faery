@@ -2,8 +2,7 @@
   imports = [
     ./performance
     ./virtualization
-    ./shell
-    ./misc
-    ./programs
+    ./xdg.nix
+    ./kde.nix
   ];
 }

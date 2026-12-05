@@ -1,4 +1,5 @@
 {
+  config,
   osConfig,
   lib,
   ...
@@ -9,7 +10,7 @@ in {
   config = mkIf cfg.enable {
     programs.nh = {
       enable = true;
-      osFlake = "/home/Aperius/Faery";
+      osFlake = "${config.home.homeDirectory}/Faery";
     };
 
     home.sessionVariables = {

@@ -9,9 +9,14 @@
 
   nhUsed = config.programs.nh.enable;
 
+  # Before rebuilding, bump pkgs/epic-games-launcher to Epic's latest build, on hosts that install it.
+  # `;` rather than `&&`, so the rebuild still runs (with the current version) if Epic is unreachable.
+  usesEpic = lib.any (p: lib.getName p == "epic-games-launcher") osConfig.faery.user.packages;
+  preRebuild = lib.optionalString usesEpic "nix run ~/Faery#update-epic-games-launcher -- ~/Faery; ";
+
   updateString = mkMerge [
-    (mkIf nhUsed "nh os switch ~/Faery -H ${osConfig.networking.hostName}")
-    (mkIf (!nhUsed) "sudo nixos-rebuild switch --upgrade --flake ~/Faery#${osConfig.networking.hostName}")
+    (mkIf nhUsed "${preRebuild}nh os switch ~/Faery -H ${osConfig.networking.hostName}")
+    (mkIf (!nhUsed) "${preRebuild}sudo nixos-rebuild switch --upgrade --flake ~/Faery#${osConfig.networking.hostName}")
   ];
 in {
   config = {

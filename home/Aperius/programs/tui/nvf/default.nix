@@ -5,7 +5,7 @@
   ...
 }: let
   inherit (lib) mkIf mkForce;
-  inherit (osConfig.faery.xdg) default_terminal;
+  inherit (osConfig.faery.system.xdg) defaultTerminal;
   cfg = osConfig.faery.programs.tui.nvf;
 
   nvimScript = pkgs.writeShellScript "nvimServer.sh" ''
@@ -16,7 +16,7 @@
     if nvim --server $SOCKET_PATH --remote-expr "1" > /dev/null 2>&1; then
         nvim --server $SOCKET_PATH --remote "$1"
     else
-        ${default_terminal} nvim --listen $SOCKET_PATH "$1"
+        ${defaultTerminal} nvim --listen $SOCKET_PATH "$1"
     fi
   '';
 in {

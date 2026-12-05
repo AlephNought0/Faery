@@ -1,10 +1,8 @@
 {
   pkgs,
-  inputs,
+  lib,
   ...
 }: let
-  inherit (inputs.self) lib;
-
   kernelPackage = pkgs.linuxPackages_cachyos-lto-znver4;
 in {
   boot = {
