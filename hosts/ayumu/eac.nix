@@ -29,6 +29,7 @@
       userSettings = {
         MESA_SHADER_CACHE_MAX_SIZE = "12G";
         PROTON_USE_NTSYNC = "1";
+        PROTON_ENABLE_WAYLAND = "1";
       };
     }).steamcompattool;
 }
