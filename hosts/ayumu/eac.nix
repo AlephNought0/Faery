@@ -15,12 +15,14 @@
 
   specialisation.eac.configuration = {
     boot = {
-      kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
-      extraModulePackages = lib.mkForce [pkgs.linuxPackages_cachyos-eac-bin.r8125];
+      kernelPackages = lib.mkForce (pkgs.linuxPackages_cachyos-eac-bin.extend (_: _: {
+        inherit (pkgs.linuxPackages) cpupower;
+      }));
+      extraModulePackages = lib.mkForce [];
       kernelModules = lib.mkForce ["ntsync"];
     };
 
-    powerManagement.cpuFreqGovernor = lib.mkForce null;
+    #powerManagement.cpuFreqGovernor = lib.mkForce null;
   };
 
   # Proton build for the Epic Games Launcher (pinned via EGL_PROTON_PIN in pkgs/epic-games-launcher).

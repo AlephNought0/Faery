@@ -12,6 +12,7 @@
     Cirno = lib.mkMacSystem "Cirno" {
       type = "desktop";
       stateVersion = "26.05"; # Only change when installing a new system or reinstalling.
+
       modules = [
         ../home
         ../overlays
@@ -29,6 +30,7 @@
       type = "desktop";
       stateVersion = "25.05";
       hostPlatform = "x86_64-linux";
+
       modules = [
         ../home
         ../overlays
