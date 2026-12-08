@@ -1,0 +1,6 @@
+{
+  imports = [
+    ./lib
+    ./packages.nix
+  ];
+}
