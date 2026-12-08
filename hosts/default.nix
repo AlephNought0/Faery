@@ -15,6 +15,7 @@
 
       modules = [
         ../home
+        ../overlays
 
         nvf
         pwLowLatency
@@ -32,6 +33,7 @@
 
       modules = [
         ../home
+        ../overlays
 
         hm
         nur
