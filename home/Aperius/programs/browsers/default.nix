@@ -1,7 +1,0 @@
-{
-  imports = [
-    ./firefox
-    ./floorp
-    ./zen
-  ];
-}

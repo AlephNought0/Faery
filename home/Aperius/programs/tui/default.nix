@@ -1,7 +1,0 @@
-{
-  imports = [
-    ./btop
-    ./nvf
-    ./nh
-  ];
-}
