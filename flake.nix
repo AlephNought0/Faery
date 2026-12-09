@@ -44,7 +44,7 @@
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     nur.url = "github:nix-community/NUR";
     rose-pine-hyprcursor.url = "github:ndom91/rose-pine-hyprcursor";
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    chaotic.url = "path:/home/Aperius/nyx";
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
     catppuccin.url = "github:catppuccin/nix";
