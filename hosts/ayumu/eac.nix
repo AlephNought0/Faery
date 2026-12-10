@@ -49,8 +49,6 @@
       extraModulePackages = lib.mkForce [];
       kernelModules = lib.mkForce ["ntsync"];
     };
-
-    powerManagement.cpuFreqGovernor = "performance";
   };
 
   # Proton build for the Epic Games Launcher (pinned via EGL_PROTON_PIN in pkgs/epic-games-launcher).
