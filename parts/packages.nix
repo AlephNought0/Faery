@@ -31,7 +31,5 @@
         text = builtins.readFile ../pkgs/epic-games-launcher/update.sh;
       });
     };
-
-    formatter = pkgs.alejandra;
   };
 }

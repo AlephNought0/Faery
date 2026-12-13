@@ -35,6 +35,7 @@
     qview
     iloader
     epic-games-launcher
+    tor-browser
   ];
 
   programs = {
