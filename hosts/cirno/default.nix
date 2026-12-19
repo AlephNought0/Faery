@@ -25,7 +25,10 @@
       kdeWithoutPlasma.enable = true;
     };
 
-    theme.qt.enable = true;
+    theme = {
+      qt.enable = true;
+      catppuccin.enable = true;
+    };
 
     services = {
       syncthing.enable = true;
