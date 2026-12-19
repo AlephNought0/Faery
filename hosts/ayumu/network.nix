@@ -6,11 +6,11 @@
     firewall = {
       allowedTCPPorts = [
         9770
+        18080
       ];
 
       allowedUDPPorts = [
         9770
-        24454 # Simple Voice Chat audio
       ];
     };
   };

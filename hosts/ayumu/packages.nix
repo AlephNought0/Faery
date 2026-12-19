@@ -36,6 +36,7 @@
     iloader
     epic-games-launcher
     tor-browser
+    mission-center
   ];
 
   programs = {

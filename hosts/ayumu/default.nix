@@ -52,6 +52,7 @@
       syncthing.enable = true;
       dunst.enable = true;
       sshAgent.enable = true;
+      monero.enable = true;
     };
 
     programs = {
