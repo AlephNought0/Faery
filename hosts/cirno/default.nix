@@ -39,14 +39,9 @@
         nh.enable = true;
       };
 
-      browsers = {
-        zen.enable = true;
-        floorp.enable = true;
-      };
-
+      browsers.zen.enable = true;
       wms.niri.enable = true;
       displayManagers.sddm.enable = true;
-
       mullvad.enable = true;
       vesktop.enable = true;
       #steam.enable = true;
