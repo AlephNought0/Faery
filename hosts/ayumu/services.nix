@@ -25,9 +25,15 @@
       nssmdns4 = true;
       openFirewall = true;
     };
+
     printing = {
       enable = true;
       drivers = [pkgs.brlaser];
+    };
+
+    jellyfin = {
+      enable = true;
+      openFirewall = true;
     };
 
     gnome.gnome-keyring.enable = false;
