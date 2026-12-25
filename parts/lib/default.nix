@@ -9,9 +9,6 @@
       rootDir = ../..;
     }));
 in {
-  perSystem = {
-    _module.args.lib = extendedLib;
-  };
   flake = {
     lib = extendedLib;
   };
